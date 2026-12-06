@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/reproducibility/raw/
+/reproducibility/data/*.csv
+/reproducibility/model/*.safetensors
+/reproducibility/model/*.download
+/generated-figures/
