@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="241.2pt" height="200.16pt" viewBox="0 0 241.2 200.16" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-19T18:55:40.013508</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.5, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 200.16 
+L 241.2 200.16 
+L 241.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.622 81.999974 
+L 235.17 81.999974 
+L 235.17 18.0144 
+L 44.622 18.0144 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 62.769429 81.999974 
+L 62.769429 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m2b3efe2b7f" d="M 0 0 
+L 0 -3 
+" style="stroke: #20242a; stroke-width: 0.73"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="62.769429" y="81.999974" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 99.064286 81.999974 
+L 99.064286 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="99.064286" y="81.999974" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 135.359143 81.999974 
+L 135.359143 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="135.359143" y="81.999974" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 171.654 81.999974 
+L 171.654 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="171.654" y="81.999974" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 207.948857 81.999974 
+L 207.948857 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="207.948857" y="81.999974" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <defs>
+       <path id="m5617fda01f" d="M 0 0 
+L 3 0 
+" style="stroke: #20242a; stroke-width: 0.73"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="74.585512" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="77.3769" transform="rotate(-0 41.122 77.3769)">159915</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="58.199962" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="60.99135" transform="rotate(-0 41.122 60.99135)">510300</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="41.814412" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="44.605799" transform="rotate(-0 41.122 44.605799)">510050</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="25.428861" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="28.220249" transform="rotate(-0 41.122 28.220249)">510500</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 135.359143 79.091539 
+L 133.999839 79.091539 
+L 133.999839 70.079486 
+L 135.359143 70.079486 
+z
+" clip-path="url(#p104bace4c0)" style="fill: #ad741c"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 135.359143 62.705988 
+L 145.257708 62.705988 
+L 145.257708 53.693936 
+L 135.359143 53.693936 
+z
+" clip-path="url(#p104bace4c0)" style="fill: #087a58"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 135.359143 46.320438 
+L 164.842915 46.320438 
+L 164.842915 37.308385 
+L 135.359143 37.308385 
+z
+" clip-path="url(#p104bace4c0)" style="fill: #087a58"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 135.359143 29.934888 
+L 205.769448 29.934888 
+L 205.769448 20.922835 
+L 135.359143 20.922835 
+z
+" clip-path="url(#p104bace4c0)" style="fill: #087a58"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 135.359143 81.999974 
+L 135.359143 18.0144 
+" clip-path="url(#p104bace4c0)" style="fill: none; stroke: #858b93; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 44.622 81.999974 
+L 44.622 18.0144 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 235.17 81.999974 
+L 235.17 18.0144 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 44.622 81.999974 
+L 235.17 81.999974 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 44.622 18.0144 
+L 235.17 18.0144 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="131.912885" y="76.516997" transform="rotate(-0 131.912885 76.516997)">-0.15</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="147.344662" y="60.131446" transform="rotate(-0 147.344662 60.131446)">+1.09</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="166.92987" y="43.745896" transform="rotate(-0 166.92987 43.745896)">+3.25</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="207.856402" y="27.360346" transform="rotate(-0 207.856402 27.360346)">+7.76</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #20242a; font: 700 9.648px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="44.622" y="13.7264" transform="rotate(-0 44.622 13.7264)">(a) China A-share ETFs</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_11">
+    <path d="M 44.622 174.1392 
+L 235.17 174.1392 
+L 235.17 110.153626 
+L 44.622 110.153626 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_16">
+      <path d="M 62.769429 174.1392 
+L 62.769429 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="62.769429" y="174.1392" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="62.769429" y="183.221975" transform="rotate(-0 62.769429 183.221975)">−8</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_18">
+      <path d="M 99.064286 174.1392 
+L 99.064286 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="99.064286" y="174.1392" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="99.064286" y="183.221975" transform="rotate(-0 99.064286 183.221975)">−4</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_20">
+      <path d="M 135.359143 174.1392 
+L 135.359143 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="135.359143" y="174.1392" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="135.359143" y="183.221975" transform="rotate(-0 135.359143 183.221975)">0</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_22">
+      <path d="M 171.654 174.1392 
+L 171.654 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="171.654" y="174.1392" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="171.654" y="183.221975" transform="rotate(-0 171.654 183.221975)">4</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_24">
+      <path d="M 207.948857 174.1392 
+L 207.948857 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #d8dce1; stroke-width: 0.42; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m2b3efe2b7f" x="207.948857" y="174.1392" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="207.948857" y="183.221975" transform="rotate(-0 207.948857 183.221975)">8</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="fill: #20242a; font: 700 8.576px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: middle" x="139.896" y="194.754701" transform="rotate(-0 139.896 194.754701)">Net return difference (pp)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="166.724739" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="169.516126" transform="rotate(-0 41.122 169.516126)">DIA</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="150.339188" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="153.130576" transform="rotate(-0 41.122 153.130576)">IWM</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="133.953638" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="136.745025" transform="rotate(-0 41.122 136.745025)">SPY</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m5617fda01f" x="44.622" y="117.568088" style="fill: #20242a; stroke: #20242a; stroke-width: 0.73"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="41.122" y="120.359475" transform="rotate(-0 41.122 120.359475)">QQQ</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 135.359143 171.230765 
+L 78.871949 171.230765 
+L 78.871949 162.218712 
+L 135.359143 162.218712 
+z
+" clip-path="url(#pc23a6a0cbd)" style="fill: #ad741c"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 135.359143 154.845215 
+L 82.096472 154.845215 
+L 82.096472 145.833162 
+L 135.359143 145.833162 
+z
+" clip-path="url(#pc23a6a0cbd)" style="fill: #ad741c"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 135.359143 138.459664 
+L 133.6094 138.459664 
+L 133.6094 129.447612 
+L 135.359143 129.447612 
+z
+" clip-path="url(#pc23a6a0cbd)" style="fill: #ad741c"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 135.359143 122.074114 
+L 135.359143 122.074114 
+L 135.359143 113.062061 
+L 135.359143 113.062061 
+z
+" clip-path="url(#pc23a6a0cbd)" style="fill: #ad741c"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 135.359143 174.1392 
+L 135.359143 110.153626 
+" clip-path="url(#pc23a6a0cbd)" style="fill: none; stroke: #858b93; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 44.622 174.1392 
+L 44.622 110.153626 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 235.17 174.1392 
+L 235.17 110.153626 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 44.622 174.1392 
+L 235.17 174.1392 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 44.622 110.153626 
+L 235.17 110.153626 
+" style="fill: none; stroke: #20242a; stroke-width: 0.94; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="76.784994" y="168.656223" transform="rotate(-0 76.784994 168.656223)">-6.23</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="80.009518" y="152.270673" transform="rotate(-0 80.009518 152.270673)">-5.87</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: end" x="131.522446" y="135.885122" transform="rotate(-0 131.522446 135.885122)">-0.19</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #20242a; font: 8.04px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="137.446097" y="119.499572" transform="rotate(-0 137.446097 119.499572)">0.00</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #20242a; font: 700 9.648px 'Times New Roman', 'TeX Gyre Termes', 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="44.622" y="105.865626" transform="rotate(-0 44.622 105.865626)">(b) U.S. equity ETFs</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p104bace4c0">
+   <rect x="44.622" y="18.0144" width="190.548" height="63.985574"/>
+  </clipPath>
+  <clipPath id="pc23a6a0cbd">
+   <rect x="44.622" y="110.153626" width="190.548" height="63.985574"/>
+  </clipPath>
+ </defs>
+</svg>
