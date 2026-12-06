@@ -1,0 +1,332 @@
+\documentclass[letterpaper,twocolumn]{article}
+\usepackage{PRIMEarxiv}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,booktabs,array,xcolor}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{flafter}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+
+\fancyhead[LO]{\textit{Forecast-Gated Mean Reversion in Equity ETFs}}
+\rhead{\textit{Research preprint}}
+\setlength{\columnsep}{.25in}
+\setlength{\parskip}{4pt plus .6pt minus .6pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\dbltextfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{2}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\dbltopfraction}{.85}
+\raggedbottom
+\definecolor{linkteal}{HTML}{0C625A}
+\hypersetup{colorlinks=true,linkcolor=linkteal,citecolor=linkteal,urlcolor=linkteal,
+  pdftitle={Forecast-Gated Mean Reversion in Chinese and U.S. Equity ETFs}}
+
+\title{Forecast-Gated Mean Reversion in Chinese and U.S. Equity ETFs\\
+  {\large A Zero-Shot Study of Chronos-Bolt}}
+% Replace this preprint line with the authors and their affiliations when supplied.
+\author{\normalfont Research preprint \quad\textperiodcentered\quad 19 November 2026}
+
+\newcommand{\columnplot}[4][tb]{%
+  \begin{figure}[#1]\centering
+  \includegraphics[width=\columnwidth]{figures/#2.pdf}
+  \caption{#3}\label{#4}
+  \end{figure}}
+\newcommand{\inlineplot}[3]{%
+  \par\addvspace{7pt}\noindent
+  \begin{minipage}{\columnwidth}\centering
+  \includegraphics[width=\columnwidth]{figures/#1.pdf}\par
+  \captionsetup{hypcap=false}%
+  \captionof{figure}{#2}\label{#3}
+  \end{minipage}\par\addvspace{7pt}}
+\newcommand{\inlineTableCaption}[1]{%
+  \captionsetup{hypcap=false}%
+  \captionof{table}{#1}}
+
+\begin{document}
+\twocolumn[{%
+  \begin{minipage}{\textwidth}
+  \maketitle
+  \begin{abstract}
+Research on short-horizon equity reversals shows that lead--lag across stocks can generate contrarian profits and that transaction costs can erode them. Time-series foundation models demonstrate zero-shot transfer on forecasting benchmarks, motivating a test of whether pretrained forecasts can improve individual ETF entry decisions. We compare a frozen Chronos-Bolt-Tiny filter with a rolling AR(1) filter and an ungated long-or-flat rule on four Chinese and four U.S. equity ETFs from January 2025 through October 2026. AR(1) ranks candidate recoveries more accurately than Chronos and admits every candidate at the primary threshold. At ten basis points per side, Chronos changes cumulative net price return by $+2.99$ percentage points in China and $-3.07$ points in the U.S. Paired block-bootstrap intervals for both annualized mean return differences include zero. Among random filters matched on per-ETF admission counts, Chronos ranks at the 55.5th percentile in China and the 11.5th in the U.S. Excluded U.S. candidates also earn higher average gross returns in a fixed three-interval diagnostic. The sample provides limited evidence that pretrained gap forecasts improve trade selection.
+  \end{abstract}
+  \keywords{Time-series foundation models \and Equity ETFs \and Mean reversion \and Zero-shot forecasting \and Execution costs}
+  \end{minipage}\par\vspace{1.25em}
+}]
+\thispagestyle{empty}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figures/model-native.pdf}
+\caption{The 128 input gaps are grouped into patches and passed through the Chronos-Bolt-Tiny encoder and decoder. The trading filter reads the median forecast three sessions ahead. The mask, quantile grid, and forecast fan are schematic.}
+\label{fig:model}
+\end{figure*}
+
+\section{Introduction}
+A long-or-flat mean-reversion rule buys an asset after its price falls below a rolling reference. A forecast can refine that decision by admitting only candidates with sufficient predicted recovery. For a sleeve that starts flat, rejecting a candidate keeps it in cash, while taking the trade commits capital until an exit becomes available. We study whether a frozen time-series foundation model improves this choice for index ETFs. A useful forecast must discriminate among already depressed observations and identify entries whose subsequent price moves are large enough to cover costs.
+
+Lehmann documents weekly reversals in stock returns, and Jegadeesh finds negative first-order serial correlation in monthly individual-stock returns \cite{lehmann,jegadeesh}. Lo and MacKinlay show that cross-stock lead--lag can generate contrarian portfolio profits even in the absence of negative own-return autocorrelation \cite{lo}. The existence of contrarian returns at the stock-portfolio level therefore leaves open whether any one ETF's own price history identifies entry opportunities. Our unit of prediction is an individual ETF at a local close, and we evaluate the decision conditional on a negative gap in that ETF.
+
+Trade design also shapes what a reversal test measures. Gatev et al. match stocks with similar historical normalized price paths and trade subsequent divergence \cite{gatev}. Avellaneda and Lee study equity residuals after removing common components with principal components or sector ETFs \cite{avellaneda}. Here each sleeve holds one index ETF or cash, so realized outcomes include directional index exposure. Ben-David et al. link ETF ownership to higher constituent-stock volatility and identify arbitrage as a likely channel \cite{bendavid}. Our experiment measures the predictive and economic outcomes of trading the ETF itself.
+
+Novy-Marx and Velikov find that transaction costs reduce anomaly returns and show that rules governing entry and continued holding can mitigate these costs \cite{novy}. In our setting, selective admission changes both turnover and time invested. We evaluate results at zero and positive fees to measure how much modeled transaction costs change the return gap. A second comparison replays random filters with the same number of candidate admissions per ETF to assess how much of the outcome can arise when candidate dates are chosen at random.
+
+The original Chronos quantizes scaled observations and generates probabilistic forecasts with a language-model architecture \cite{ansari}. TimesFM uses a patched decoder, while Moirai uses masked encoding to accommodate varying frequencies and numbers of variables \cite{das,woo}. These studies evaluate transfer through forecast losses on diverse series. We study whether one such transferred forecast retains value after the decision rule restricts the evaluation to unusually negative gaps, maps continuous scores to a binary decision, and implements those decisions with delayed fills and trading fees.
+
+These steps can change the ranking of models. A large forecast error away from the cutoff can leave a decision intact, while a small error near the cutoff can reverse it. A forecast can also order candidates well while putting all their scores on the same side of the chosen cutoff. Finally, a standardized gap can recover as prices age out of the reference window. A classifier that correctly predicts this event may select a trade that loses money after entering at the next open. We measure all three relationships on the same price history.
+
+The experiment holds candidate identification, initial sizing, execution timing, and exits fixed across the ungated rule, the rolling AR(1) filter, and Chronos-Bolt-Tiny. We examine point error and recovery ranking, compare the returns of admitted and excluded candidates under a common holding horizon, and then replay the stateful strategy with costs. We pair return comparisons within each market and measure concentration across ETF sleeves. The Chinese and U.S. baskets provide two applications of the same protocol, with differences in calendar and index exposures that limit cross-market inference.
+
+\section{Data}
+We use daily prices for four mainland Chinese equity ETFs and four U.S. equity ETFs (Table~\ref{tab:universe}), sourced from Tencent Securities and Nasdaq \cite{tencent,nasdaq}. The backtest runs from 2 January 2025 to 30 October 2026. Earlier observations warm up the model and rolling window. Returns use unadjusted prices in local currency and exclude dividends and cash interest. The source archive documents the price checks.
+
+\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\inlineTableCaption{ETF universe and open-to-open evaluation intervals.}
+\label{tab:universe}
+\begin{tabular}{@{}lp{.63\columnwidth}r@{}}
+\toprule
+Market & Tickers & Intervals \\
+\midrule
+China & 510300, 510500, 159915, 510050 & 440 \\
+U.S. & SPY, QQQ, IWM, DIA & 458 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\section{Methods}
+\subsection{A forecast filter for mean reversion}
+Let $p_t$ be today's log close, and let $\mu_t$ and $s_t$ be the mean and standard deviation of the previous 20 log closes. We floor $s_t$ at a small positive value:
+\begin{equation}
+  z_t = \frac{p_t-\mu_t}{s_t}.
+  \label{eq:gap}
+\end{equation}
+A gap of $-1.5$ or lower in Eq.~\eqref{eq:gap} is an entry candidate. Chronos-Bolt-Tiny takes the last 128 gaps and predicts the median gap three sessions ahead, denoted by $\hat z_{t+3}$. The model uses only data available at the current close and its pretrained weights stay fixed \cite{bolt}. The checkpoint uses a T5-based architecture \cite{raffel}. Its forecasted recovery is
+\begin{equation}
+  \widehat{\Delta z} = \hat z_{t+3}-z_t.
+  \label{eq:recovery}
+\end{equation}
+The filter admits a candidate when the predicted recovery in Eq.~\eqref{eq:recovery} is at least 0.25. Observed recovery is measured the same way using the actual gap three sessions later. Figure~\ref{fig:model} shows how the model maps the historical gaps to the median forecast used for this decision.
+
+\subsection{Backtest setup}
+We compare the basic mean-reversion rule, which takes every eligible entry, with the same rule filtered by either Chronos or a simple rolling AR(1) forecast. AR(1) predicts the next gap from the current one and repeats that step to reach the same three-session horizon. Persistence (the current gap carried forward) is a forecast benchmark, and buy-and-hold is a return benchmark.
+
+Each ETF starts with one-quarter of its market basket's capital. We form signals at the close and trade at the next open. An open position exits when its closing gap is nonnegative or it has been held for five open-to-open intervals. The next-open convention respects the sampled Chinese ETFs' resale rules \cite{sse}. The main test charges 10 basis points per side, including final liquidation. The final portfolio value is measured after fees. Net price return is
+\begin{equation}
+  R = \frac{\text{final portfolio value}}{\text{initial portfolio value}}-1.
+  \label{eq:return}
+\end{equation}
+
+\subsection{Evaluation}
+We report mean absolute error (MAE) for gap forecasts \cite{hyndman} and use the area under the ROC curve (AUC) to compare recovery rankings. The three-session forecast windows overlap, so we report descriptive comparisons \cite{diebold}. We also compare candidates' gross returns over three intervals starting at the next open.
+
+For trading, we compare net returns, drawdowns, and time invested, with a descriptive Sharpe ratio \cite{losharpe}. We vary fees and the recovery cutoff. Paired block bootstrap intervals quantify uncertainty in the mean return difference \cite{politis}. A random filter matches the number of candidates admitted per ETF. Appendix~\ref{app:repro} lists the replication settings.
+
+\section{Results}
+
+\subsection{Prices, candidates, and gate decisions}
+Figure~\ref{fig:prices} shows that all eight ETFs finish above their first evaluation close despite substantial variation along the way. ChiNext ETF 159915 reaches 2.18 times its initial close and ends at 1.21. The four U.S. series reach their sample lows on 8 April 2025. The common trough highlights how several sleeves can face the same sell-off. A long-or-flat rule captures only the price moves that occur during its holding intervals, so rising endpoints alone give little information about the rule's return.
+
+\inlineplot{prices}{Unadjusted close trajectories for all eight ETFs. Each series is normalized to its close on 2 January 2025.}{fig:prices}
+
+Figure~\ref{fig:signals} shows the left tail that supplies entry candidates. The cutoff identifies 265 of 1,760 signal origins in China (15.1\%) and 252 of 1,832 in the U.S. (13.8\%). Across the 265 Chinese and 252 U.S. candidate observations, 81.5\% and 86.1\%, respectively, occur on days with another candidate in the same market. Thus the candidate sample is both selective and clustered. The counts include signals generated while a sleeve is invested.
+
+\inlineplot{signals}{Standardized gaps at origins with an entry-eligible next open, pooled within each market. The dashed line marks $-1.5$. Green indicates the candidate region.}{fig:signals}
+
+Figure~\ref{fig:gate} shows that the AR(1) gate accepts every candidate at the primary threshold and reproduces the base rule's positions. Chronos filters 60 of 265 candidates in China and 32 of 252 in the U.S., leaving acceptance rates of 77.4\% and 87.3\%. These are signal-level decisions. The realized count of new entries also depends on whether each sleeve is flat.
+
+\inlineplot{gate}{Candidate decisions at the primary recovery threshold. Green denotes accepted candidates and gold denotes filtered candidates. Labels give the underlying counts.}{fig:gate}
+
+\subsection{Forecast error and conditional recovery}
+The complete-target sample contains 1,756 forecast origins in China and 1,828 in the U.S., including 265 and 252 candidates. Figure~\ref{fig:accuracy} shows that all three methods have higher MAE on candidates than on all origins. Chronos improves on persistence among candidates in both markets, from 1.207 to 0.970 in China and from 1.469 to 1.155 in the U.S. AR(1) has the lowest candidate MAE in both markets, at 0.878 and 1.141. Over all Chinese origins, Chronos MAE (0.957) exceeds persistence MAE (0.941), so its improvement over persistence is specific to the candidate subset in China.
+
+\inlineplot{forecast}{Three-session mean absolute gap error over all origins with a complete forecast target and over the candidate subset. Shorter bars indicate lower error.}{fig:accuracy}
+
+\inlineplot{candidates}{Predicted against observed recovery for candidates with complete targets. Green circles passed the forecast gate and gold triangles were filtered. The shaded region marks observed recovery of at least $0.25$.}{fig:scatter}
+
+Figure~\ref{fig:scatter} shows that Chronos predictions occupy a narrower range than observed recoveries in both markets. Admissions with a missed recovery lie in the upper left, and exclusions that recover lie in the lower right. Chronos achieves candidate recovery AUCs of 0.560 in China and 0.588 in the U.S., compared with 0.649 and 0.642 for AR(1), respectively. AR(1) orders recoveries more accurately in both baskets, yet every AR(1) score clears the primary cutoff. Its classification accuracy at that cutoff, 70.9\% and 72.6\%, is simply the observed recovery rate in each market. Chronos classifies 63.4\% and 65.5\% correctly, respectively.
+
+For the quantile output in Figure~\ref{fig:model}, the nominal central 80\% interval covers 80.2\% of complete targets in each market. Coverage rises to 85.3\% on Chinese candidates and 83.3\% on U.S. candidates. These pooled rates describe the interval forecasts. The entry gate's behavior follows from the median score and the fixed cutoff.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{figures/performance.pdf}
+\caption{Net asset value (top) and running-peak drawdown (bottom), with ten basis points per side. Markets share scales within each row. Rule and AR(1) produce identical paths at the primary threshold.}
+\label{fig:performance}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{figures/sensitivity.pdf}
+\caption{Sensitivity to one-way transaction costs (top) and the forecast recovery threshold (bottom). The primary recovery requirement is fixed at $0.25$ in the top row. The bottom row uses ten basis points per side.}
+\label{fig:sensitivity}
+\end{figure*}
+
+\subsection{From recovery forecasts to entry returns}
+\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\inlineTableCaption{Chronos gate decisions on candidates with complete targets. Recovery means the standardized gap rose by at least 0.25 in three sessions.}
+\label{tab:decisions}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Market & Gate decision & Recovered & Below threshold\\
+\midrule
+China & Passed & 148 & 57\\
+ & Filtered & 40 & 20\\
+\addlinespace[2pt]
+U.S. & Passed & 158 & 62\\
+ & Filtered & 25 & 7\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+Table~\ref{tab:decisions} shows a 5.5-percentage-point recovery-rate advantage for admitted candidates in China (72.2\% versus 66.7\%). The advantage reverses in the U.S., where 71.8\% of admitted candidates recover versus 78.1\% of exclusions. The gate filters 20 of 77 observed nonrecoveries in China and 7 of 69 in the U.S. Most candidates that miss the recovery target therefore remain eligible in both markets.
+
+\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\inlineTableCaption{Mean gross return (\%) from open $t+1$ to open $t+4$ for candidates with both opens observed. Counts appear in parentheses.}
+\label{tab:event-returns}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Candidate group & China & U.S.\\
+\midrule
+Observed recovery & $+0.89$ (188) & $+1.15$ (183)\\
+Below recovery cutoff & $-3.13$ (74) & $-2.10$ (69)\\
+\addlinespace[2pt]
+Passed by Chronos & $-0.21$ (204) & $+0.19$ (220)\\
+Filtered by Chronos & $-0.38$ (58) & $+0.76$ (32)\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+Observed recoveries correspond to higher average gross price returns under the common holding horizon in both markets (Table~\ref{tab:event-returns}). Chronos captures little of this realized separation. In China, admitted candidates lose about 0.21\% on average, compared with a loss of 0.38\% among exclusions. In the U.S., the 32 excluded events earn 0.76\% on average, compared with 0.19\% for admissions. The first two rows group candidates by future outcomes. All rows ignore position state. Three Chinese candidates have an observed recovery close and an exit open beyond the archive, leaving 262 events for this diagnostic.
+
+\subsection{Trading performance}
+
+\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\inlineTableCaption{Main results at ten basis points per side. Net returns (Eq.~\eqref{eq:return}) and maximum drawdowns are percentages.}
+\label{tab:returns}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Market & Strategy & Net & MDD & Sharpe & Entries\\
+\midrule
+China & Hold & $7.93$ & $-28.42$ & $0.31$ & 4\\
+ & Rule / AR(1) & $-11.56$ & $-12.20$ & $-0.79$ & 76\\
+ & Chronos & $-8.57$ & $-9.89$ & $-0.70$ & 66\\
+\addlinespace[2pt]
+U.S. & Hold & $28.01$ & $-20.93$ & $0.83$ & 4\\
+ & Rule / AR(1) & $0.15$ & $-15.58$ & $0.06$ & 86\\
+ & Chronos & $-2.92$ & $-15.55$ & $-0.09$ & 81\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\vspace{.5em}
+
+In China the gate reduces entries from 76 to 66 and exposure from 20.3\% to 17.6\%. The gated rule improves cumulative net price return by 2.99 percentage points and finishes with an 8.57\% loss (Table~\ref{tab:returns}). In the U.S. the same gate reduces entries from 86 to 81 and exposure from 19.6\% to 18.3\%, while cumulative net price return falls by 3.07 points. Lower exposure accompanies opposite relative returns across the two samples.
+
+The ungated and Chronos rules are both long in 304 Chinese sleeve-intervals. The ungated rule alone is long in 54 intervals, and Chronos alone in six. In the U.S. the corresponding counts are 333, 26, and three. The exclusive Chronos intervals illustrate how a filter changes later opportunities. Following an early rejection, the gated sleeve can be flat and accept a new candidate while the ungated sleeve is still holding or exits at that open. The stateful return comparison therefore includes both skipped exposure and shifted entry timing.
+
+Figure~\ref{fig:performance} shows the NAV and drawdown paths behind Table~\ref{tab:returns}. In China the gate narrows maximum drawdown by 2.31 percentage points, alongside its lower exposure and smaller terminal loss. In the U.S., maximum drawdown differs by only 0.03 points even though terminal returns diverge. Buy-and-hold earns the highest terminal price returns and incurs the deepest drawdowns. Its continuous exposure gives the return and drawdown comparisons a different risk profile from either timing rule.
+
+\subsection{Sensitivity to costs and thresholds}
+
+The upper row of Figure~\ref{fig:sensitivity} shows that the return gap is positive in China and negative in the U.S. at all costs in the grid. The zero-cost gaps are $+2.68$ and $-3.45$ percentage points, respectively. Increasing cost from zero to ten basis points per side improves Chronos's relative result by 0.31 points in China and 0.38 points in the U.S. The higher fee penalizes the more frequently trading base rule more heavily. The opposite market signs are already present before the modeled fees are applied, so the relative fee savings explain only part of the ten-basis-point results.
+
+The lower row of Figure~\ref{fig:sensitivity} shows that higher thresholds can change the relative rankings. In China, moving the threshold from 0.25 to 1.00 lowers the AR(1) admission share from 100\% to 35.8\% and the Chronos share from 77.4\% to 18.9\%. At 1.00, their cumulative returns are $+4.31\%$ and $+2.10\%$, respectively. For U.S. Chronos, the return reaches $+0.42\%$ at 0.50 and turns negative again at 0.75. A tighter threshold shrinks the eligible candidate set, while the returns depend on which holding intervals change. Selecting a threshold from this grid would reuse the evaluation sample for model selection \cite{white}.
+
+\subsection{Asset contributions}
+Figure~\ref{fig:assets} shows how the average masks asset heterogeneity. In China 510500 improves by 7.76 percentage points, contributing 1.94 points to the 2.99-point portfolio improvement under equal initial allocations. Reweighting the other three assets equally after excluding 510500 lowers the improvement to 1.40 points. In the U.S., DIA and IWM trail the base rule by 6.23 and 5.87 points and account for 3.02 points of the 3.07-point portfolio shortfall. Omitting either leaves a shortfall of at least 2.02 points on the remaining three. These decompositions describe concentration within the fixed baskets.
+
+\inlineplot{assets}{Asset-level net return difference between Chronos and the base rule at ten basis points per side. Gains are green and losses are gold.}{fig:assets}
+
+\subsection{Random screening and uncertainty}
+Table~\ref{tab:placebo} compares Chronos with random admission at the same per-ETF candidate counts. The Chinese gain of 2.99 points exceeds the random-gate median by only 0.36 points and lies at the 55.5th percentile. In the U.S., Chronos trails the random-gate median by 2.42 points and ranks at the 11.5th percentile. Both outcomes lie within the central 95\% of their respective random-gate distributions. The Chinese distribution centers on a gain, indicating that selective exposure can improve upon the ungated rule in that price history even when admission is random.
+
+\noindent\begin{minipage}{\columnwidth}
+\centering\small
+\inlineTableCaption{Terminal return gaps versus the ungated rule in percentage points. Random gates match Chronos's per-ETF admission counts.}
+\label{tab:placebo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Market & Chronos & Random median & Random 95\% range\\
+\midrule
+China & $+2.99$ & $+2.63$ & $[-1.76,7.90]$\\
+U.S. & $-3.07$ & $-0.65$ & $[-4.49,3.99]$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+Figure~\ref{fig:uncertainty} reports the mean paired daily return difference scaled to 252 sessions. This estimand differs from the terminal cumulative-return gaps in Table~\ref{tab:returns}. The estimate is $+1.79$ percentage points in China, with a 95\% interval of $[-2.35,6.51]$, and $-1.73$ points in the U.S., with an interval of $[-4.21,0.11]$. Both intervals cross zero, leaving the sign of each market effect uncertain.
+
+Using five-session blocks yields intervals of $[-2.26,6.48]$ in China and $[-4.32,0.10]$ in the U.S. With twenty-session blocks they are $[-2.39,6.65]$ and $[-4.05,0.04]$. Every interval includes zero, as in Figure~\ref{fig:uncertainty}. The random-gate ranges and the bootstrap intervals address different sources of variation. The former change candidate admissions on the fixed price history, while the latter change the sequence of return differences for the realized strategy pair.
+
+\inlineplot{uncertainty}{Chronos minus the base rule, in annualized mean net return percentage points. Bars show 95\% paired circular-block bootstrap intervals.}{fig:uncertainty}
+
+% Balance the discussion spread before the appendix and references.
+\enlargethispage{-15\baselineskip}
+\section{Discussion}
+\paragraph{Forecast quality and the decision cutoff.}
+AR(1) leads on candidate MAE and recovery AUC, yet its primary-threshold positions coincide with the ungated rule's. A gap well below the fitted AR(1) mean can yield a predicted recovery above the cutoff even when the forecast scores give a useful ordering. Chronos creates variation in admissions at the same threshold, but the fixed-horizon returns in Table~\ref{tab:event-returns} show that the screen captures only a small portion of the separation associated with observed recoveries. MAE, recovery ranking, and the selected trading cutoff therefore each carry information about a different step in the decision.
+
+\paragraph{Exposure and timing.}
+China's relative return improvement coexists with a negative absolute return, a sizable contribution from 510500, and a result near the median of matched-count random screens. The U.S. screen also cuts exposure, but excludes candidates with higher average fixed-horizon returns and produces a lower terminal NAV. The signs persist at zero modeled cost. Taken together, these results point to differences in the price moves captured by the two position sequences. The fixed-horizon diagnostic uses overlapping candidate windows and the implemented rule can take only one position at a time per ETF, so the candidate averages cannot be summed into a portfolio return.
+
+\paragraph{Scope of inference.}
+The common protocol supports a paired comparison within each basket. Cross-market differences combine distinct index exposures, calendar lengths, and price histories. The matched-count reference draws candidate dates uniformly within each ETF. Its realized trades can differ from Chronos in exposure, volatility at entry, and holding length, so the rank describes the archived run and its random-gate reference. The bootstrap measures uncertainty for the mean return difference conditional on these baskets, the evaluation window, and the chosen strategies. Generalization to other funds or periods requires separate data.
+
+\paragraph{Measurement and replication.}
+The study covers one frozen checkpoint and eight surviving ETFs. It is a retrospective evaluation of a released model with past-only inputs. Observed opening quotes proxy fills, and price returns exclude distributions, cash interest, and taxes. A fee grid captures changes in proportional execution cost. It does not model spread, market impact, or capacity around stressed opens. A replication could fix thresholds before evaluating a new period, use distribution-adjusted prices and observed execution costs, and compare screens at matched exposure. The source archive supplies the provider snapshots, checksums, model configuration, archived forecasts, backtest code, data audit, and supplemental diagnostic script.
+
+\section{Conclusion}
+On this eight-ETF sample, Chronos-Bolt-Tiny changes which mean-reversion trades the rule takes, but the evidence for better trade selection is limited. Its relative return is positive in the Chinese basket and negative in the U.S. basket, with paired intervals that include zero and outcomes within the matched-count random ranges. The central empirical distinction is that a forecast may rank recoveries, a threshold may alter entries, and the resulting portfolio may earn a different return. Evaluating all three on the same sample shows where the predictive signal loses economic value.
+
+\clearpage
+\appendix
+\section{Reproducibility settings}
+\label{app:repro}
+
+\paragraph{Prices and forecasts.}
+The price archives run from March 2024 to October 2026. Each market follows its local trading calendar. The 20-session reference uses the population standard deviation with a floor of $10^{-8}$. At the three-session target close, the reference is recomputed from the preceding 20 closes. AR(1) fits the same 128-gap history as Chronos, clips its fitted slope to $[-0.98,0.98]$, and recomputes the intercept at that slope. The archive includes the model configuration, checkpoint hash, and stored forecasts.
+
+\paragraph{Execution.}
+Each of the four ETF sleeves starts with 25\% of its market basket's capital and compounds independently. A flat sleeve can enter at the next open. A sleeve that exits can re-enter from the following open. The final open is reserved for valuation and liquidation. The cost is charged on both entries and exits, including liquidation. Fee sensitivity uses 0, 5, 10, and 20 basis points per side. Threshold sensitivity uses 0.25, 0.50, 0.75, and 1.00 at the main fee.
+
+\paragraph{Diagnostics.}
+Forecast metrics require an observed third close, and the fixed-horizon return requires an observed open after that close. The bootstrap takes 4,000 draws of paired daily return differences using circular blocks of ten sessions. The five- and twenty-session versions check sensitivity. The random filter draws 4,000 sets of candidates, matching Chronos's admission count separately for each ETF. The source archive provides the data snapshots and scripts for both checks.
+
+\newpage
+\begin{thebibliography}{20}\small
+\raggedright
+\setlength{\baselineskip}{9.5pt}
+\interlinepenalty=10000
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{lehmann} B. N. Lehmann. Fads, martingales, and market efficiency. \emph{Quarterly Journal of Economics}, 105(1):1--28, 1990. \href{https://doi.org/10.2307/2937816}{DOI}.
+\bibitem{jegadeesh} N. Jegadeesh. Evidence of predictable behavior of security returns. \emph{Journal of Finance}, 45(3):881--898, 1990. \href{https://doi.org/10.1111/j.1540-6261.1990.tb05110.x}{DOI}.
+\bibitem{lo} A. W. Lo and A. C. MacKinlay. When are contrarian profits due to stock market overreaction? \emph{Review of Financial Studies}, 3(2):175--205, 1990. \href{https://doi.org/10.1093/rfs/3.2.175}{DOI}.
+\bibitem{gatev} E. Gatev, W. N. Goetzmann, and K. G. Rouwenhorst. Pairs trading: Performance of a relative-value arbitrage rule. \emph{Review of Financial Studies}, 19(3):797--827, 2006. \href{https://doi.org/10.1093/rfs/hhj020}{DOI}.
+\bibitem{avellaneda} M. Avellaneda and J.-H. Lee. Statistical arbitrage in the US equities market. \emph{Quantitative Finance}, 10(7):761--782, 2010. \href{https://doi.org/10.1080/14697680903124632}{DOI}.
+\bibitem{bendavid} I. Ben-David, F. Franzoni, and R. Moussawi. Do ETFs increase volatility? \emph{Journal of Finance}, 73(6):2471--2535, 2018. \href{https://doi.org/10.1111/jofi.12727}{DOI}.
+\bibitem{novy} R. Novy-Marx and M. Velikov. A taxonomy of anomalies and their trading costs. \emph{Review of Financial Studies}, 29(1):104--147, 2016. \href{https://doi.org/10.1093/rfs/hhv063}{DOI}.
+\bibitem{ansari} A. F. Ansari et al. Chronos: Learning the language of time series. \emph{Transactions on Machine Learning Research}, 2024. \href{https://openreview.net/forum?id=gerNCVqqtR}{OpenReview} and \href{https://cdn.amazon.science/1c/b5/1ec660274e52ac843a988c6065dc/chronos-learning-the-language-of-time-series.pdf}{PDF}.
+\bibitem{das} A. Das, W. Kong, R. Sen, and Y. Zhou. A decoder-only foundation model for time-series forecasting. \emph{ICML}, PMLR 235:10148--10167, 2024. \href{https://proceedings.mlr.press/v235/das24c.html}{Proceedings}.
+\bibitem{woo} G. Woo, C. Liu, A. Kumar, C. Xiong, S. Savarese, and D. Sahoo. Unified training of universal time series forecasting transformers. \emph{ICML}, PMLR 235:53140--53164, 2024. \href{https://proceedings.mlr.press/v235/woo24a.html}{Proceedings}.
+\bibitem{tencent} Tencent Securities. Historical ETF OHLC data. Snapshot, 19 November 2026. \href{https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300,day,2024-03-01,2026-10-31,1200,none}{510300 query}.
+\bibitem{nasdaq} Nasdaq. Historical ETF OHLC data. Snapshot, 19 November 2026. \href{https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2022-09-01&todate=2026-10-31&limit=5000}{SPY query} and \href{https://www.nasdaq.com/market-activity/etf/spy/historical}{quote page}.
+\bibitem{bolt} Amazon. Chronos-Bolt-Tiny checkpoint, 2024. \href{https://huggingface.co/amazon/chronos-bolt-tiny/tree/25ad22710617e2fc76ddfe2d28d1dbff885f9c15}{Fixed revision}, \href{https://huggingface.co/amazon/chronos-bolt-tiny}{model card}, and \href{https://github.com/amazon-science/chronos-forecasting#-news}{release notes}.
+\bibitem{raffel} C. Raffel et al. Exploring the limits of transfer learning with a unified text-to-text transformer. \emph{Journal of Machine Learning Research}, 21(140):1--67, 2020. \href{https://www.jmlr.org/papers/v21/20-074.html}{Journal}.
+\bibitem{sse} Shanghai Stock Exchange. \href{https://www.sse.com.cn/assortment/fund/etf/question/}{ETF FAQ}. Shenzhen Stock Exchange. \emph{Trading Rules} (\href{https://docs.static.szse.cn/www/lawrules/rule/allrules/bussiness/W020230217564423808793.pdf}{2023}, \href{https://docs.static.szse.cn/www/lawrules/rule/trade/W020260424690713155663.pdf}{2026}), arts.~3.1.4--3.1.5.
+\bibitem{hyndman} R. J. Hyndman and A. B. Koehler. Another look at measures of forecast accuracy. \emph{International Journal of Forecasting}, 22(4):679--688, 2006. \href{https://doi.org/10.1016/j.ijforecast.2006.03.001}{DOI}.
+\bibitem{diebold} F. X. Diebold and R. S. Mariano. Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics}, 13(3):253--263, 1995. \href{https://doi.org/10.1080/07350015.1995.10524599}{DOI}.
+\bibitem{losharpe} A. W. Lo. The statistics of Sharpe ratios. \emph{Financial Analysts Journal}, 58(4):36--52, 2002. \href{https://doi.org/10.2469/faj.v58.n4.2453}{DOI}.
+\bibitem{politis} D. N. Politis and J. P. Romano. A circular block-resampling procedure for stationary data. In R. LePage and L. Billard, eds., \emph{Exploring the Limits of Bootstrap}, pp.~263--270. Wiley, 1992. \href{https://statistics.stanford.edu/technical-reports/circular-block-resampling-procedure-stationary-data}{1991 report}.
+\bibitem{white} H. White. A reality check for data snooping. \emph{Econometrica}, 68(5):1097--1126, 2000. \href{https://doi.org/10.1111/1468-0262.00152}{DOI}.
+\end{thebibliography}
+
+\end{document}
