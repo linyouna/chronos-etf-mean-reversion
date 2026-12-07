@@ -5,7 +5,7 @@
 <p align="center">
   <a href="paper/preprint.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/Paper-PDF-2563eb?style=flat-square"></a>
   <a href="docs/METHODS.md"><img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square"></a>
-  <a href="#from-price-gaps-to-trade-selection"><img alt="11 figures" src="https://img.shields.io/badge/Figures-11-8250df?style=flat-square"></a>
+  <a href="#from-price-gaps-to-trade-selection"><img alt="10 figures" src="https://img.shields.io/badge/Figures-10-8250df?style=flat-square"></a>
   <a href="#reproduce-the-study"><img alt="Reproduction guide" src="https://img.shields.io/badge/Reproduction-Guide-16825d?style=flat-square"></a>
 </p>
 
@@ -86,17 +86,13 @@ Error, ranking and admission measure different decisions. AR(1)'s higher AUC did
 | :---: | :---: |
 | ![Observed versus predicted recovery for each admitted or screened-out candidate](docs/assets/gallery/candidates.svg) | ![Return differences across individual ETF sleeves](docs/assets/gallery/assets.svg) |
 
-![Mean gross three-interval return after the next open, split by market and admission decision](docs/assets/entry-return-diagnostic.png)
-
-In the fixed-horizon diagnostic, both Chinese admission groups lost money on average, with smaller losses among the admitted candidates. Filtered U.S. candidates earned **+0.76%** on average against **+0.19%** for admitted candidates. These are gross returns for observations with both required opens, measured under a common horizon. The realized strategy uses its own exit rule, existing positions and transaction fees. A standardized gap can also recover as the rolling reference changes, even when the price return after the next-open fill is weak. [Diagnostic values](reproducibility/supplemental-diagnostics.csv)
-
 ### How sensitive the comparison was
 
 ![Net returns under alternative one-way trading costs and forecast recovery cutoffs](docs/assets/gallery/sensitivity.svg)
 
 Changing costs and the required recovery changes the size of the return gap. At the primary setting, Chronos ranked at the **55.5th percentile in China** and the **11.5th percentile in the U.S.** among random filters matched on per-ETF admissions.
 
-![Paired block-bootstrap estimates and intervals for market-level daily return differences](docs/assets/gallery/uncertainty.svg)
+<p align="center"><img src="paper/figures/uncertainty.svg" width="480" alt="Paired block-bootstrap estimates and intervals for market-level daily return differences"></p>
 
 The ten-session paired bootstrap gave annualized mean daily return differences of **+1.79 pp** in China (95% interval **−2.35 to +6.51 pp**) and **−1.73 pp** in the U.S. (**−4.21 to +0.11 pp**). These estimates answer a different question from the cumulative return gaps in the opening table. [Bootstrap results](reproducibility/build/bootstrap.csv) · [Supplemental diagnostics](reproducibility/supplemental-diagnostics.csv)
 
