@@ -1,0 +1,74 @@
+[
+  {
+    "symbol": "510300",
+    "endpoint": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300,day,2024-03-01,2026-10-31,1200,none",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 640,
+    "raw_sha256": "6d41da9458a955b1b14fd2ab454213e15425724d120f0d50b190466ea19d7098",
+    "csv_sha256": "1e6648da2d8fa1ad69f1e84fe0ea9646799b321fc858dd9425ab0692ccc39c72"
+  },
+  {
+    "symbol": "510500",
+    "endpoint": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510500,day,2024-03-01,2026-10-31,1200,none",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 640,
+    "raw_sha256": "03f108841ab871925b2019ea010bfcc8b8b9280eb27c1e1c1c2e66e53b96c8c2",
+    "csv_sha256": "d6d6eb3cb5a74dc554014ba6a5e17bc7780415df620f430e8c385bc4dbbb555d"
+  },
+  {
+    "symbol": "159915",
+    "endpoint": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159915,day,2024-03-01,2026-10-31,1200,none",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 640,
+    "raw_sha256": "f8677424deef89160e284f25d8cfbb22b1081abb3847caf053cf9c0ebe3115bf",
+    "csv_sha256": "57436c55460fe032552f77def9254000e8fa7f9023e70c03420ab1ad973a3aa3"
+  },
+  {
+    "symbol": "510050",
+    "endpoint": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510050,day,2024-03-01,2026-10-31,1200,none",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 640,
+    "raw_sha256": "765e035e80a67c12d15a475e74aaf40e72e46a2fd6d86523c7653624890e987c",
+    "csv_sha256": "70c7991d717b6f7a930071e1c185ee78b8cbee880dcf5266a6fba652a4f7444b"
+  },
+  {
+    "symbol": "SPY",
+    "endpoint": "https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2022-09-01&todate=2026-10-31&limit=5000",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 664,
+    "raw_sha256": "d83d1b570e0498e0d95f25c144839f497ed63238c05faaf60d2a10c6d6998561",
+    "csv_sha256": "1a0dd8b2ae54d2dcf63eb212a85cf5e463ebc32b8276c858857308b57ff342d8"
+  },
+  {
+    "symbol": "QQQ",
+    "endpoint": "https://api.nasdaq.com/api/quote/QQQ/historical?assetclass=etf&fromdate=2022-09-01&todate=2026-10-31&limit=5000",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 664,
+    "raw_sha256": "dff159c6c935f6771b4c78f517c6f42fb08f3ebf71b3ca992dcd5bbf06480d43",
+    "csv_sha256": "aaa1ba29833423f9bc1ddae2fbe817e8e0c89897c2a4f152a3d9e409c6bb025f"
+  },
+  {
+    "symbol": "IWM",
+    "endpoint": "https://api.nasdaq.com/api/quote/IWM/historical?assetclass=etf&fromdate=2022-09-01&todate=2026-10-31&limit=5000",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 664,
+    "raw_sha256": "122a6a9a8d8d91d034a08d85186462ebeef64e8a096e8abcf5db18edf7c9cef3",
+    "csv_sha256": "b8bdfafc3c43d28f0117505967c17d7f65b7a38774fffa66d0c7d943b8cef7c8"
+  },
+  {
+    "symbol": "DIA",
+    "endpoint": "https://api.nasdaq.com/api/quote/DIA/historical?assetclass=etf&fromdate=2022-09-01&todate=2026-10-31&limit=5000",
+    "first": "2024-03-11",
+    "last": "2026-10-30",
+    "rows": 664,
+    "raw_sha256": "cc69d52081485bf6f42ef8942719b785528e6105bc9891e25f7f262e53fe7014",
+    "csv_sha256": "45ed259550dc0f3db36a3ced874b47f55a4bf56447e81c7032d8b2ccbe6faf73"
+  }
+]

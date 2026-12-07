@@ -1,12 +1,10 @@
 # Forecast-Gated ETF Mean Reversion
 
-**A reproducible test of Chronos-Bolt-Tiny on eight Chinese and U.S. equity ETFs**
+**A zero-shot forecasting study in eight Chinese and U.S. equity ETFs**
 
-Can a pretrained time-series model identify better entry points after an ETF sell-off? We apply a frozen Chronos-Bolt-Tiny model to the standardized distance between each ETF's close and its recent price history. Its three-session forecast decides whether a simple long-or-flat strategy takes the next eligible trade.
+[![Paper: PDF](docs/assets/badges/paper.png)](paper/preprint.pdf) [![Python: 3.11](docs/assets/badges/python.png)](docs/METHODS.md) [![Figure gallery: 11 figures](docs/assets/badges/figures.png)](#from-price-gaps-to-trade-selection) [![Reproduce: guide](docs/assets/badges/reproduce.png)](#reproduce-the-study)
 
-[Read the paper](paper/preprint.pdf) · [Inspect the results](reproducibility/build/summary.csv) · [Reproduce the study](#reproduce-the-study) · [Audit the data](reproducibility/DATA-AUDIT.md)
-
-![Chronos-Bolt-Tiny maps 128 historical gaps to the three-session forecast used by the trade-entry filter](docs/assets/architecture.png)
+Can a pretrained time-series model identify better entries after an ETF sell-off? A frozen Chronos-Bolt-Tiny model forecasts three-session gap recovery. We measure whether screening those entries improves realized trading results against two controls under the same execution rules.
 
 ## What the experiment found
 
@@ -21,7 +19,19 @@ At a trading cost of **10 basis points per side**, the Chronos filter improved c
 
 The U.S. buy-and-hold benchmark finished up 28.01% over this window. The long-or-flat strategies spent part of the sample in cash and captured fewer of those gains. In China, the Chronos filter reduced both the number of entries and the maximum drawdown relative to the ungated rule. Its final net return was still negative.
 
+| Implementation measure | China, ungated → Chronos | U.S., ungated → Chronos |
+| :--- | ---: | ---: |
+| Executed entries | 76 → 66 | 86 → 81 |
+| Time invested | 20.34% → 17.61% | 19.60% → 18.34% |
+| Maximum drawdown | −12.20% → −9.89% | −15.58% → −15.55% |
+
+The reductions in time invested and entries matter when interpreting the return differences. A filter changes which exposure the portfolio holds and when it pays trading costs. [Full strategy metrics](reproducibility/build/summary.csv) · [Daily NAV paths](reproducibility/build/nav.csv)
+
 ## How the test works
+
+Studies of short-horizon reversals motivate buying after a price decline. Work on execution costs shows that trading frequency and entry rules can change the returns from that signal. Time-series foundation-model benchmarks measure forecast transfer across datasets. This study joins those questions by evaluating a fixed forecast inside a trading decision with delayed execution and fees. [Prior work and reference audit](docs/REFERENCE-AUDIT.md)
+
+![Chronos-Bolt-Tiny maps 128 historical gaps to the three-session forecast used by the trade-entry filter](docs/assets/architecture.png)
 
 | Stage | Experiment |
 | :--- | :--- |
@@ -37,13 +47,15 @@ The U.S. buy-and-hold benchmark finished up 28.01% over this window. The long-or
 
 The evaluation runs from **2 January 2025 to 30 October 2026**. Prices come from Tencent Securities and Nasdaq. Results use unadjusted local-currency prices and exclude distributions, interest, taxes, and currency conversion. The study covers a fixed universe and one historical window. See the [data and calendar audit](reproducibility/DATA-AUDIT.md) and [implementation notes](docs/METHODS.md).
 
+The data audit checks the session calendar and the displayed OHLC fields for the last five sessions of each ETF. Earlier prices warm up the rolling calculation and forecasting window. Each market keeps its own sessions, and the final open is reserved for marking and liquidation. [Source manifest](reproducibility/data/sources.json)
+
 ## From price gaps to trade selection
 
 ### Where the candidates came from
 
 | ETF close trajectories | Distribution of standardized gaps |
 | :---: | :---: |
-| ![Eight ETF close series normalized to their first evaluation close](paper/figures/prices.svg) | ![Gap distributions in China and the U.S., with the entry cutoff at minus 1.5](paper/figures/signals.svg) |
+| ![Eight ETF close series normalized to their first evaluation close](docs/assets/gallery/prices.svg) | ![Gap distributions in China and the U.S., with the entry cutoff at minus 1.5](docs/assets/gallery/signals.svg) |
 
 All eight normalized close series ended above their starting level. The entry cutoff selected **265** Chinese and **252** U.S. candidate observations. Most candidates coincided with another candidate in the same market on the same day, so a single sell-off could generate several signals at once.
 
@@ -51,27 +63,39 @@ All eight normalized close series ended above their starting level. The entry cu
 
 | Three-session forecast errors | Candidate admissions |
 | :---: | :---: |
-| ![Mean absolute error for persistence, AR(1) and Chronos on all forecasts and entry candidates](paper/figures/forecast.svg) | ![Counts of candidates accepted and filtered by method in each market](paper/figures/gate.svg) |
+| ![Mean absolute error for persistence, AR(1) and Chronos on all forecasts and entry candidates](docs/assets/gallery/forecast.svg) | ![Counts of candidates accepted and filtered by method in each market](docs/assets/gallery/gate.svg) |
 
 Chronos reduced candidate forecast error relative to persistence in both markets. AR(1) had the lowest candidate error and the stronger recovery rankings, but every AR(1) candidate cleared the primary cutoff. Its realized trades were identical to the ungated rule's. Chronos screened out **60 of 265** candidates in China and **32 of 252** in the U.S.
+
+| Candidate metric | China, AR(1) / Chronos | U.S., AR(1) / Chronos |
+| :--- | ---: | ---: |
+| Three-session gap MAE | 0.878 / 0.970 | 1.141 / 1.155 |
+| Recovery-ranking AUC | 0.649 / 0.560 | 0.642 / 0.588 |
+| Candidates admitted | 265 / 205 | 252 / 220 |
+
+Error, ranking and admission measure different decisions. AR(1)'s higher AUC did not translate into selection at the chosen recovery threshold because all of its scores cleared the cutoff. [Forecast accuracy](reproducibility/build/accuracy.csv) · [Admission counts by threshold](reproducibility/build/thresholds.csv)
 
 ### Why forecast accuracy and trading returns diverged
 
 | Predicted and observed recoveries | ETF-level return differences |
 | :---: | :---: |
-| ![Observed versus predicted recovery for each admitted or screened-out candidate](paper/figures/candidates.svg) | ![Return differences across individual ETF sleeves](paper/figures/assets.svg) |
+| ![Observed versus predicted recovery for each admitted or screened-out candidate](docs/assets/gallery/candidates.svg) | ![Return differences across individual ETF sleeves](docs/assets/gallery/assets.svg) |
 
-In the fixed three-interval diagnostic, filtered U.S. candidates earned higher average gross returns than admitted candidates. A standardized gap can recover as the rolling reference changes, while the strategy earns the price move after the next-open fill. The gap forecast and the trade return measure different outcomes.
+![Mean gross three-interval return after the next open, split by market and admission decision](docs/assets/entry-return-diagnostic.png)
+
+In the fixed-horizon diagnostic, both Chinese admission groups lost money on average, with smaller losses among the admitted candidates. Filtered U.S. candidates earned **+0.76%** on average against **+0.19%** for admitted candidates. These are gross returns for observations with both required opens, measured under a common horizon. The realized strategy uses its own exit rule, existing positions and transaction fees. A standardized gap can also recover as the rolling reference changes, even when the price return after the next-open fill is weak. [Diagnostic values](reproducibility/supplemental-diagnostics.csv)
 
 ### How sensitive the comparison was
 
-![Net returns under alternative one-way trading costs and forecast recovery cutoffs](paper/figures/sensitivity.svg)
+![Net returns under alternative one-way trading costs and forecast recovery cutoffs](docs/assets/gallery/sensitivity.svg)
 
 Changing costs and the required recovery changes the size of the return gap. At the primary setting, Chronos ranked at the **55.5th percentile in China** and the **11.5th percentile in the U.S.** among random filters matched on per-ETF admissions.
 
-![Paired block-bootstrap estimates and intervals for market-level daily return differences](paper/figures/uncertainty.svg)
+![Paired block-bootstrap estimates and intervals for market-level daily return differences](docs/assets/gallery/uncertainty.svg)
 
 The ten-session paired bootstrap gave annualized mean daily return differences of **+1.79 pp** in China (95% interval **−2.35 to +6.51 pp**) and **−1.73 pp** in the U.S. (**−4.21 to +0.11 pp**). These estimates answer a different question from the cumulative return gaps in the opening table. [Bootstrap results](reproducibility/build/bootstrap.csv) · [Supplemental diagnostics](reproducibility/supplemental-diagnostics.csv)
+
+The evidence is specific to this ETF universe, evaluation window and execution convention. A stronger follow-up would assess the same gate on additional held-out periods and test whether the gain survives a return measure that includes distributions.
 
 ## Reproduce the study
 
