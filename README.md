@@ -3,10 +3,10 @@
 <p align="center"><strong>A zero-shot forecasting study in eight Chinese and U.S. equity ETFs</strong></p>
 
 <p align="center">
-  <a href="paper/preprint.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/Paper-PDF-2563eb?style=flat-square"></a>
-  <a href="docs/METHODS.md"><img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square"></a>
-  <a href="#from-price-gaps-to-trade-selection"><img alt="11 figures" src="https://img.shields.io/badge/Figures-11-8250df?style=flat-square"></a>
-  <a href="#reproduce-the-study"><img alt="Reproduction guide" src="https://img.shields.io/badge/Reproduction-Guide-16825d?style=flat-square"></a>
+  <a href="paper/preprint.pdf"><img src="docs/assets/badges/paper.png" width="181" height="86" alt="Paper: Read the PDF"></a>
+  <a href="docs/METHODS.md"><img src="docs/assets/badges/python.png" width="181" height="86" alt="Python 3.11: Setup and methods"></a>
+  <a href="#from-price-gaps-to-trade-selection"><img src="docs/assets/badges/figures.png" width="181" height="86" alt="Figure gallery: Browse 11 figures"></a>
+  <a href="#reproduce-the-study"><img src="docs/assets/badges/reproduce.png" width="181" height="86" alt="Reproduction: Run the backtest"></a>
 </p>
 
 We test whether Chronos-Bolt-Tiny improves a simple ETF mean-reversion rule. The model forecasts how much a negative price gap will close over the next three sessions. We use that forecast to screen entries and compare the trades with an ungated rule and a rolling AR(1) filter. All three strategies use the same execution and exit rules.
