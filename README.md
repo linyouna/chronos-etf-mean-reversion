@@ -1,12 +1,19 @@
-# Forecast-Gated ETF Mean Reversion
+<h1 align="center">Forecast-Gated ETF Mean Reversion</h1>
 
-**A zero-shot forecasting study in eight Chinese and U.S. equity ETFs**
+<p align="center"><strong>A zero-shot forecasting study in eight Chinese and U.S. equity ETFs</strong></p>
 
-[![Paper: PDF](docs/assets/badges/paper.png)](paper/preprint.pdf) [![Python: 3.11](docs/assets/badges/python.png)](docs/METHODS.md) [![Figure gallery: 11 figures](docs/assets/badges/figures.png)](#from-price-gaps-to-trade-selection) [![Reproduce: guide](docs/assets/badges/reproduce.png)](#reproduce-the-study)
+<p align="center">
+  <a href="paper/preprint.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/Paper-PDF-2563eb?style=flat-square"></a>
+  <a href="docs/METHODS.md"><img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square"></a>
+  <a href="#from-price-gaps-to-trade-selection"><img alt="11 figures" src="https://img.shields.io/badge/Figures-11-8250df?style=flat-square"></a>
+  <a href="#reproduce-the-study"><img alt="Reproduction guide" src="https://img.shields.io/badge/Reproduction-Guide-16825d?style=flat-square"></a>
+</p>
 
-Can a pretrained time-series model identify better entries after an ETF sell-off? A frozen Chronos-Bolt-Tiny model forecasts three-session gap recovery. We measure whether screening those entries improves realized trading results against two controls under the same execution rules.
+We test whether Chronos-Bolt-Tiny improves a simple ETF mean-reversion rule. The model forecasts how much a negative price gap will close over the next three sessions. We use that forecast to screen entries and compare the trades with an ungated rule and a rolling AR(1) filter. All three strategies use the same execution and exit rules.
 
-## What the experiment found
+![Chronos-Bolt-Tiny maps 128 historical gaps to the three-session forecast used by the trade-entry filter](docs/assets/architecture.png)
+
+## Backtest results
 
 At a trading cost of **10 basis points per side**, the Chronos filter improved cumulative net price return by **2.99 percentage points in China** and reduced it by **3.07 points in the U.S.** Both paired 95% block-bootstrap intervals for the **annualized mean daily return difference** included zero.
 
@@ -25,13 +32,11 @@ The U.S. buy-and-hold benchmark finished up 28.01% over this window. The long-or
 | Time invested | 20.34% → 17.61% | 19.60% → 18.34% |
 | Maximum drawdown | −12.20% → −9.89% | −15.58% → −15.55% |
 
-The reductions in time invested and entries matter when interpreting the return differences. A filter changes which exposure the portfolio holds and when it pays trading costs. [Full strategy metrics](reproducibility/build/summary.csv) · [Daily NAV paths](reproducibility/build/nav.csv)
+Chronos cut ten entries in China and five in the U.S. The return differences therefore include changes in market exposure and trading costs as well as which dates the model selected. [Full strategy metrics](reproducibility/build/summary.csv) · [Daily NAV paths](reproducibility/build/nav.csv)
 
-## How the test works
+## Data and strategy
 
 Studies of short-horizon reversals motivate buying after a price decline. Work on execution costs shows that trading frequency and entry rules can change the returns from that signal. Time-series foundation-model benchmarks measure forecast transfer across datasets. This study joins those questions by evaluating a fixed forecast inside a trading decision with delayed execution and fees. [Prior work and reference audit](docs/REFERENCE-AUDIT.md)
-
-![Chronos-Bolt-Tiny maps 128 historical gaps to the three-session forecast used by the trade-entry filter](docs/assets/architecture.png)
 
 | Stage | Experiment |
 | :--- | :--- |
@@ -95,7 +100,7 @@ Changing costs and the required recovery changes the size of the return gap. At 
 
 The ten-session paired bootstrap gave annualized mean daily return differences of **+1.79 pp** in China (95% interval **−2.35 to +6.51 pp**) and **−1.73 pp** in the U.S. (**−4.21 to +0.11 pp**). These estimates answer a different question from the cumulative return gaps in the opening table. [Bootstrap results](reproducibility/build/bootstrap.csv) · [Supplemental diagnostics](reproducibility/supplemental-diagnostics.csv)
 
-The evidence is specific to this ETF universe, evaluation window and execution convention. A stronger follow-up would assess the same gate on additional held-out periods and test whether the gain survives a return measure that includes distributions.
+The evidence is specific to this ETF universe, evaluation window and execution convention. The backtest does not establish whether the same cutoff would hold up in another period or when ETF distributions are included.
 
 ## Reproduce the study
 
